@@ -191,7 +191,24 @@
 
     .tags-bottom {
       justify-content: center;
-      margin: 8px 0 48px;
+      margin: 24px 0 44px;
+    }
+    .tags-bottom .tag {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    /* keep the ten tags in tidy rows instead of leaving a single orphan */
+    @media (max-width: 899px) {
+      .tags-bottom {
+        display: grid;
+        grid-template-columns: repeat(5, auto);
+        gap: 8px 8px;
+        justify-content: center;
+      }
+    }
+    @media (max-width: 700px) {
+      .tags-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+      .tags-bottom .tag { text-align: center; }
     }
 
   </style>
@@ -262,9 +279,16 @@
         loading="lazy" decoding="async">
     </div>
     <div class="tags tags-bottom">
+      <a href="index.html" class="tag" style="text-decoration: none;">all</a>
       <a href="index.html#design" class="tag" style="text-decoration: none;">design</a>
+      <a href="index.html#photography" class="tag" style="text-decoration: none;">photography</a>
+      <a href="index.html#digital" class="tag" style="text-decoration: none;">digital</a>
       <a href="index.html#print" class="tag" style="text-decoration: none;">print</a>
       <a href="index.html#branding" class="tag" style="text-decoration: none;">branding</a>
+      <a href="index.html#illustration" class="tag" style="text-decoration: none;">illustration</a>
+      <a href="index.html#web-design" class="tag" style="text-decoration: none;">web design</a>
+      <a href="index.html#non-profit" class="tag" style="text-decoration: none;">non-profit</a>
+      <a href="index.html#merchandise" class="tag" style="text-decoration: none;">merchandise</a>
     </div>
 
 <div class="project-meta-sidebar">
