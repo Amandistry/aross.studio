@@ -2,6 +2,8 @@ FROM nginx:1.30.4-alpine
 COPY public/ /usr/share/nginx/html/
 RUN rm /etc/nginx/conf.d/default.conf && \
     sed -i 's|pid\s\+/run/nginx.pid;|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf && \
+    sed -i 's|^worker_processes\s\+auto;|worker_processes 2;|' /etc/nginx/nginx.conf && \
+    grep -q '^worker_processes 2;' /etc/nginx/nginx.conf && \
     sed -i 's|/var/log/nginx/error.log|/dev/stderr|' /etc/nginx/nginx.conf && \
     sed -i 's|/var/log/nginx/access.log|/dev/stdout|' /etc/nginx/nginx.conf && \
     mkdir -p /var/cache/nginx/client_temp \
